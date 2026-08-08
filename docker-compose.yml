@@ -1,0 +1,15 @@
+services:
+  multimodal-api:
+    build: .
+    container_name: multimodal-ai-app
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      # Persist downloaded BLIP/Whisper model weights across restarts
+      - model-cache:/root/.cache
+    restart: unless-stopped
+
+volumes:
+  model-cache:
